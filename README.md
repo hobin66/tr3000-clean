@@ -13,6 +13,8 @@ Builds a trimmed ImmortalWrt 24.10 image for the **Cudy TR3000 v1** using the
   `kmod-wireguard`, `kmod-tun`, `kmod-inet-diag`, `kmod-nft-tproxy`,
   `kmod-ipt-tproxy`, plus the target's normal kernel module set
 - LuCI light, firewall UI, bootstrap theme, zh-CN base/firewall translations
+- LuCI Wi-Fi configuration for the MediaTek driver (`luci-app-mtwifi-cfg`) and
+  the LuCI package manager (`luci-app-package-manager`)
 - OpenSSH userland from the reference configuration: `openssh-keygen` and
   `openssh-sftp-server` (Dropbear remains the SSH server; the OpenSSH server is
   not included)
@@ -22,8 +24,8 @@ Builds a trimmed ImmortalWrt 24.10 image for the **Cudy TR3000 v1** using the
 ## What is removed / not preinstalled
 
 - All `kmod-usb-net-*` USB network adapter drivers
-- OpenClash, Passwall, ttyd, EQoS, TurboACC, wrtbwmon, mtwifi LuCI support,
-  LuCI package manager, Bandix, Aurora and similar user-facing apps
+- OpenClash, Passwall, ttyd, EQoS, TurboACC, wrtbwmon, Bandix, Aurora and
+  similar user-facing apps
 - `kmod-mtd-rw` and OpenClash's userspace dependencies
 - Optional diagnostic userland: `htop`, `nano`, `tcpdump`
 

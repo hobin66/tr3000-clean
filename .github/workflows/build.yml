@@ -73,14 +73,14 @@ jobs:
           grep '^CONFIG_TARGET_.*DEVICE.*=y' .config
           echo "Selected package count: $(grep -c '^CONFIG_PACKAGE_.*=y' .config)"
           echo "Retained key packages:"
-          grep -E '^CONFIG_PACKAGE_(luci-light|luci-theme-bootstrap|luci-i18n-base-zh-cn|luci-i18n-firewall-zh-cn|openssh-keygen|openssh-sftp-server|kmod-wireguard|kmod-tun|kmod-inet-diag|kmod-nft-tproxy|kmod-ipt-tproxy|kmod-mt_wifi|mtwifi-cfg|wifi-dats)=y' .config
-          for p in openssh-keygen openssh-sftp-server; do
+          grep -E '^CONFIG_PACKAGE_(luci-light|luci-theme-bootstrap|luci-i18n-base-zh-cn|luci-i18n-firewall-zh-cn|luci-app-mtwifi-cfg|luci-app-package-manager|openssh-keygen|openssh-sftp-server|kmod-wireguard|kmod-tun|kmod-inet-diag|kmod-nft-tproxy|kmod-ipt-tproxy|kmod-mt_wifi|mtwifi-cfg|wifi-dats)=y' .config
+          for p in luci-app-mtwifi-cfg luci-app-package-manager openssh-keygen openssh-sftp-server; do
             grep -q "^CONFIG_PACKAGE_${p}=y" .config || {
               echo "ERROR: required package ${p} is not enabled" >&2
               exit 1
             }
           done
-          if grep -qE '^CONFIG_PACKAGE_luci-app-(openclash|passwall|ttyd|package-manager|eqos-mtk|turboacc-mtk|wrtbwmon|mtwifi-cfg)=y' .config; then
+          if grep -qE '^CONFIG_PACKAGE_luci-app-(openclash|passwall|ttyd|eqos-mtk|turboacc-mtk|wrtbwmon)=y' .config; then
             echo "ERROR: an excluded LuCI app is enabled" >&2
             exit 1
           fi
