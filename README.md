@@ -13,6 +13,9 @@ Builds a trimmed ImmortalWrt 24.10 image for the **Cudy TR3000 v1** using the
   `kmod-wireguard`, `kmod-tun`, `kmod-inet-diag`, `kmod-nft-tproxy`,
   `kmod-ipt-tproxy`, plus the target's normal kernel module set
 - LuCI light, firewall UI, bootstrap theme, zh-CN base/firewall translations
+- OpenSSH userland from the reference configuration: `openssh-keygen` and
+  `openssh-sftp-server` (Dropbear remains the SSH server; the OpenSSH server is
+  not included)
 - The MediaTek vendor Wi-Fi stack (`kmod-mt_wifi`, `mtwifi-cfg`, `wifi-dats`,
   `wpad-openssl`, `iw`, `iwinfo`)
 
@@ -22,8 +25,7 @@ Builds a trimmed ImmortalWrt 24.10 image for the **Cudy TR3000 v1** using the
 - OpenClash, Passwall, ttyd, EQoS, TurboACC, wrtbwmon, mtwifi LuCI support,
   LuCI package manager, Bandix, Aurora and similar user-facing apps
 - `kmod-mtd-rw` and OpenClash's userspace dependencies
-- Optional diagnostic userland: `htop`, `nano`, `tcpdump`,
-  `openssh-keygen`, `openssh-sftp-server`
+- Optional diagnostic userland: `htop`, `nano`, `tcpdump`
 
 WireGuard/OpenClash userspace can be installed after flashing, for example:
 
